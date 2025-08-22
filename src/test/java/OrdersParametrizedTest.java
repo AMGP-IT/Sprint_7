@@ -1,0 +1,40 @@
+import models.OrdersModel;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.junit.runners.Parameterized;
+
+import java.util.Arrays;
+
+import static data.DataTest.*;
+import static java.net.HttpURLConnection.HTTP_CREATED;
+import static org.hamcrest.CoreMatchers.notNullValue;
+import static steps.OrdersSteps.createOrder;
+
+@RunWith(Parameterized.class)
+public class OrdersParametrizedTest extends BaseTest {
+    OrdersModel order;
+    String[] colors;
+
+    public OrdersParametrizedTest(String[] colors) {
+        this.colors = colors;
+    }
+
+    @Parameterized.Parameters
+    public static Object[][] setColor() {
+        return new Object[][] {
+                {new String[] {COLOR_BLACK}},
+                {new String[] {COLOR_GREY}},
+                {new String[] {COLOR_BLACK, COLOR_GREY}}
+        };
+    }
+
+    @Test
+    public void testCreateOrderSuccess(){
+        order = new OrdersModel(FIRST_NAME, LAST_NAME, ADDRESS, METRO_STATION, PHONE, RENT_TIME, DELIVERY_TIME, COMMENT, colors);
+
+        createOrder(order)
+                .then()
+                .statusCode(HTTP_CREATED)
+                .body("track", notNullValue());
+    }
+}

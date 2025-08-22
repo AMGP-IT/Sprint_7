@@ -15,7 +15,7 @@ public class CourierTest extends BaseTest {
 
     @Test
     public void testCreateCourierSuccess(){
-        courier = new CourierModel(LOGIN, PASSWORD, FIRSTNAME);
+        courier = new CourierModel(LOGIN, PASSWORD, FIRST_NAME);
 
         createCourier(courier)
                 .then()
@@ -26,7 +26,7 @@ public class CourierTest extends BaseTest {
 
     @Test
     public void testCreateTwoIdenticalCourierFailure(){
-        courier = new CourierModel(LOGIN, PASSWORD, FIRSTNAME);
+        courier = new CourierModel(LOGIN, PASSWORD, FIRST_NAME);
 
         createCourier(courier);
 
@@ -38,7 +38,7 @@ public class CourierTest extends BaseTest {
 
     @Test
     public void testCreateCourierWithoutLoginFailure(){
-        courier = new CourierModel(null, PASSWORD, FIRSTNAME);
+        courier = new CourierModel(null, PASSWORD, FIRST_NAME);
         skipDeleteTestData = true;
 
         createCourier(courier)
@@ -49,7 +49,7 @@ public class CourierTest extends BaseTest {
 
     @Test
     public void testCreateCourierWithoutPasswordFailure(){
-        courier = new CourierModel(LOGIN, null, FIRSTNAME);
+        courier = new CourierModel(LOGIN, null, FIRST_NAME);
         skipDeleteTestData = true;
 
         createCourier(courier)
@@ -70,7 +70,7 @@ public class CourierTest extends BaseTest {
 
     @Test
     public void testLogInCourierSuccess(){
-        courier = new CourierModel(LOGIN, PASSWORD, FIRSTNAME);
+        courier = new CourierModel(LOGIN, PASSWORD, FIRST_NAME);
 
         createCourier(courier);
 
@@ -82,7 +82,7 @@ public class CourierTest extends BaseTest {
 
     @Test
     public void testLogInCourierWithoutLoginFailure(){
-        courier = new CourierModel(null, PASSWORD, FIRSTNAME);
+        courier = new CourierModel(null, PASSWORD, FIRST_NAME);
         skipDeleteTestData = true;
 
         logInCourier(courier)
@@ -93,7 +93,7 @@ public class CourierTest extends BaseTest {
 
     @Test
     public void testLogInCourierWithoutPasswordFailure(){
-        courier = new CourierModel(LOGIN, null, FIRSTNAME);
+        courier = new CourierModel(LOGIN, null, FIRST_NAME);
         skipDeleteTestData = true;
 
         logInCourier(courier)
@@ -104,7 +104,7 @@ public class CourierTest extends BaseTest {
 
     @Test
     public void testLogInNotExistantCourierFailure(){
-        courier = new CourierModel(LOGIN, PASSWORD, FIRSTNAME);
+        courier = new CourierModel(LOGIN, PASSWORD, FIRST_NAME);
         skipDeleteTestData = true;
 
         logInCourier(courier)
@@ -115,7 +115,7 @@ public class CourierTest extends BaseTest {
 
     @Test
     public void testDeleteCourierSuccess(){
-        courier = new CourierModel(LOGIN, PASSWORD, FIRSTNAME);
+        courier = new CourierModel(LOGIN, PASSWORD, FIRST_NAME);
         skipDeleteTestData = true;
 
         createCourier(courier);
