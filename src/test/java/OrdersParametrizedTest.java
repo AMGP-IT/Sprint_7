@@ -1,19 +1,20 @@
 import models.OrdersModel;
+import org.junit.After;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 
-import java.util.Arrays;
-
 import static data.DataTest.*;
 import static java.net.HttpURLConnection.HTTP_CREATED;
 import static org.hamcrest.CoreMatchers.notNullValue;
+import static steps.OrdersSteps.cancelOrder;
 import static steps.OrdersSteps.createOrder;
 
 @RunWith(Parameterized.class)
 public class OrdersParametrizedTest extends BaseTest {
     OrdersModel order;
     String[] colors;
+    int track;
 
     public OrdersParametrizedTest(String[] colors) {
         this.colors = colors;
@@ -24,7 +25,8 @@ public class OrdersParametrizedTest extends BaseTest {
         return new Object[][] {
                 {new String[] {COLOR_BLACK}},
                 {new String[] {COLOR_GREY}},
-                {new String[] {COLOR_BLACK, COLOR_GREY}}
+                {new String[] {COLOR_BLACK, COLOR_GREY}},
+                {null}
         };
     }
 
@@ -32,9 +34,16 @@ public class OrdersParametrizedTest extends BaseTest {
     public void testCreateOrderSuccess(){
         order = new OrdersModel(FIRST_NAME, LAST_NAME, ADDRESS, METRO_STATION, PHONE, RENT_TIME, DELIVERY_TIME, COMMENT, colors);
 
-        createOrder(order)
+        track = createOrder(order)
                 .then()
                 .statusCode(HTTP_CREATED)
-                .body("track", notNullValue());
+                .body("track", notNullValue())
+                .extract().path("track");
+    }
+
+    @After
+    public void cleanUp(){
+        order.setTrack(String.valueOf(track));
+        cancelOrder(order);
     }
 }

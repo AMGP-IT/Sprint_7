@@ -11,6 +11,8 @@ public class OrdersModel {
     private String deliveryDate;
     private String comment;
     private String[] color;
+    private String track;
+
 
     public OrdersModel(String firstName, String lastName, String address, String metroStation, String phone, int rentTime, String deliveryDate, String comment, String[] color) {
         this.firstName = firstName;
@@ -97,5 +99,13 @@ public class OrdersModel {
 
     public void setColor(String[] color) {
         this.color = color;
+    }
+
+    public String getTrack() {
+        return track;
+    }
+
+    public void setTrack(String track) {
+        this.track = track;
     }
 }

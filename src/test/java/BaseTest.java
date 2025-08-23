@@ -7,6 +7,5 @@ public class BaseTest {
     @Before
     public void startUp(){
         RestAssured.baseURI = BASE_URI;
-
     }
 }
