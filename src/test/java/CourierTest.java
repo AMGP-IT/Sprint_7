@@ -89,7 +89,7 @@ public class CourierTest extends BaseTest {
     @Test
     @DisplayName("Log In Courier Without Login Failure")
     public void testLogInCourierWithoutLoginFailure(){
-        courier = new CourierModel(null, PASSWORD, FIRST_NAME);
+        courier = new CourierModel("", PASSWORD, null);
 
         logInCourier(courier)
                 .then()
@@ -98,9 +98,10 @@ public class CourierTest extends BaseTest {
         courier = null;
     }
 
-    //@Test
+    @Test
+    @DisplayName("Log In Courier Without Password Failure")
     public void testLogInCourierWithoutPasswordFailure(){
-        courier = new CourierModel(LOGIN, null, null);
+        courier = new CourierModel(LOGIN, "", null);
 
         logInCourier(courier)
                 .then()

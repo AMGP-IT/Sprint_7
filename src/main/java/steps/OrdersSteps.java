@@ -1,5 +1,6 @@
 package steps;
 
+import io.qameta.allure.Step;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import models.OrdersModel;
@@ -14,6 +15,7 @@ public class OrdersSteps {
     public static final String PATH_ACCEPT_ORDER = "/api/v1/orders/accept/%s?courierId=%s";
     public static final String PATH_TRACK_ORDER = "/api/v1/orders/track?t=%s";
 
+    @Step("Send POST request to /api/v1/orders")
     public static Response createOrder(OrdersModel order){
         return given()
                 .contentType(ContentType.JSON)
@@ -26,6 +28,7 @@ public class OrdersSteps {
                 .extract().response();
     }
 
+    @Step("Send GET request to /api/v1/orders/track")
     public static Response getOrderByTrack(String track){
         return given()
                 .contentType(ContentType.JSON)
@@ -38,6 +41,7 @@ public class OrdersSteps {
 
     }
 
+    @Step("Send PUT request to /api/v1/orders/accept/:id")
     public static Response acceptOrder(String id, String courierId){
         return given()
                 .contentType(ContentType.JSON)
@@ -49,6 +53,7 @@ public class OrdersSteps {
                 .extract().response();
     }
 
+    @Step("Send GET request to /api/v1/orders")
     public static Response getListOrders(){
         return given()
                 .contentType(ContentType.JSON)
@@ -60,6 +65,7 @@ public class OrdersSteps {
                 .extract().response();
     }
 
+    @Step("Send put request to /api/v1/orders/cancel")
     public static void cancelOrder(OrdersModel order){
         deleteTestDataMessage();
 

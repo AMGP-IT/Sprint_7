@@ -14,7 +14,7 @@ public class CourierSteps {
     public static final String PATH_DELETE_COURIER = "/api/v1/courier/%s";
     public static final String PATH_LOG_IN_COURIER = "/api/v1/courier/login";
 
-    @Step
+    @Step("Send POST request to /api/v1/courier")
     public static Response createCourier(CourierModel courier){
         return given()
                 .contentType(ContentType.JSON)
@@ -27,7 +27,7 @@ public class CourierSteps {
                 .extract().response();
     }
 
-    @Step
+    @Step("Send DELETE request to /api/v1/courier/")
     public static Response deleteCourier(String id){
         return given()
                 .contentType(ContentType.JSON)
@@ -39,7 +39,7 @@ public class CourierSteps {
                 .extract().response();
     }
 
-    @Step
+    @Step("Send POST request to /api/v1/courier/login")
     public static Response logInCourier(CourierModel courier){
         return given()
                 .contentType(ContentType.JSON)
@@ -55,14 +55,14 @@ public class CourierSteps {
     //public static final String ANSI_BLUE = "\u001B[34m";
     //public static final String ANSI_RESET = "\u001B[0m";
 
-    @Step
+    @Step("Get info courier by login and password")
     public static int getIdCourier(CourierModel courierModel){
         return logInCourier(courierModel)
                 .then()
                 .extract().body().path("id");
     }
 
-    @Step
+    @Step("Get id courier and delete by id")
     public static void deleteCreatedCourier(CourierModel courier){
         int id = getIdCourier(courier);
 

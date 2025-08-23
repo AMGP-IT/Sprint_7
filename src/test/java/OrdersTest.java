@@ -1,3 +1,4 @@
+import io.qameta.allure.junit4.DisplayName;
 import models.CourierModel;
 import models.OrdersModel;
 import org.junit.After;
@@ -15,6 +16,7 @@ public class OrdersTest extends BaseTest {
     OrdersModel order;
 
     @Test
+    @DisplayName("Get List Orders Success")
     public void testGetListOrdersSuccess(){
         getListOrders()
                 .then()
@@ -23,6 +25,7 @@ public class OrdersTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Accept Order Success")
     public void testAcceptOrderSuccess(){
         courier = new CourierModel(LOGIN, PASSWORD, FIRST_NAME);
         createCourier(courier);
@@ -45,6 +48,7 @@ public class OrdersTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Accept Order Without Order Id Failure")
     public void testAcceptOrderWithoutOrderIdFailure(){
 
         courier = new CourierModel(LOGIN, PASSWORD, FIRST_NAME);
@@ -65,6 +69,7 @@ public class OrdersTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Accept Order With Invalid Order Id Failure")
     public void testAcceptOrderWithInvalidOrderIdFailure(){
 
         courier = new CourierModel(LOGIN, PASSWORD, FIRST_NAME);
@@ -85,6 +90,7 @@ public class OrdersTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Accept Order Without Courier Id Failure")
     public void testAcceptOrderWithoutCourierIdFailure(){
         order = new OrdersModel(FIRST_NAME, LAST_NAME, ADDRESS, METRO_STATION, PHONE, RENT_TIME, DELIVERY_TIME, COMMENT, null);
         int track = createOrder(order)
@@ -103,6 +109,7 @@ public class OrdersTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Accept Order With Invalid Courier Id Failure")
     public void testAcceptOrderWithInvalidCourierIdFailure(){
         order = new OrdersModel(FIRST_NAME, LAST_NAME, ADDRESS, METRO_STATION, PHONE, RENT_TIME, DELIVERY_TIME, COMMENT, null);
         int track = createOrder(order)
@@ -121,6 +128,7 @@ public class OrdersTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Get Order By Track Success")
     public void testGetOrderByTrackSuccess(){
         order = new OrdersModel(FIRST_NAME, LAST_NAME, ADDRESS, METRO_STATION, PHONE, RENT_TIME, DELIVERY_TIME, COMMENT, null);
         int track = createOrder(order)
@@ -135,6 +143,7 @@ public class OrdersTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Get Order By Track With Invalid Track Failure")
     public void testGetOrderByTrackWithInvalidTrackFailure(){
         getOrderByTrack(INVALID_ID)
                 .then()
@@ -143,6 +152,7 @@ public class OrdersTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Get Order By Track Without Track Failure")
     public void testGetOrderByTrackWithoutTrackFailure(){
         getOrderByTrack("")
                 .then()

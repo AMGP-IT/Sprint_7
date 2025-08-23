@@ -1,3 +1,4 @@
+import io.qameta.allure.junit4.DisplayName;
 import models.OrdersModel;
 import org.junit.After;
 import org.junit.Test;
@@ -31,6 +32,7 @@ public class OrdersParametrizedTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Create Order Success")
     public void testCreateOrderSuccess(){
         order = new OrdersModel(FIRST_NAME, LAST_NAME, ADDRESS, METRO_STATION, PHONE, RENT_TIME, DELIVERY_TIME, COMMENT, colors);
 
