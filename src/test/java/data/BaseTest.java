@@ -1,3 +1,4 @@
+package data;
 import io.restassured.RestAssured;
 import org.junit.Before;
 

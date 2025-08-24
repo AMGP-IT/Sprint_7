@@ -1,3 +1,6 @@
+package OrdersTests;
+
+import data.BaseTest;
 import io.qameta.allure.junit4.DisplayName;
 import models.OrdersModel;
 import org.junit.After;
@@ -12,12 +15,12 @@ import static steps.OrdersSteps.cancelOrder;
 import static steps.OrdersSteps.createOrder;
 
 @RunWith(Parameterized.class)
-public class OrdersParametrizedTest extends BaseTest {
+public class OrdersSetColorsParametrizedTest extends BaseTest {
     OrdersModel order;
     String[] colors;
     int track;
 
-    public OrdersParametrizedTest(String[] colors) {
+    public OrdersSetColorsParametrizedTest(String[] colors) {
         this.colors = colors;
     }
 
