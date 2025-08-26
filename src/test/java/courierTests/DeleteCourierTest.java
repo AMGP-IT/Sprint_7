@@ -4,6 +4,7 @@ import data.BaseTest;
 import io.qameta.allure.junit4.DisplayName;
 import models.CourierModel;
 import org.junit.After;
+import org.junit.Before;
 import org.junit.Test;
 
 import static data.DataTest.*;
@@ -15,12 +16,15 @@ import static steps.CourierSteps.*;
 public class DeleteCourierTest extends BaseTest {
     CourierModel courier;
 
+    @Before
+    public void setUp(){
+        courier = new CourierModel(LOGIN1, PASSWORD, FIRST_NAME);
+        createCourier(courier);
+    }
+
     @Test
     @DisplayName("Delete Courier Success")
     public void testDeleteCourierSuccess(){
-        courier = new CourierModel(LOGIN, PASSWORD, FIRST_NAME);
-
-        createCourier(courier);
         int id = getIdCourier(courier);
         deleteCourier(String.valueOf(id))
                 .then()

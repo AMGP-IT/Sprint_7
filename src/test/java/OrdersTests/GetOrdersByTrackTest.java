@@ -2,7 +2,6 @@ package OrdersTests;
 
 import data.BaseTest;
 import io.qameta.allure.junit4.DisplayName;
-import models.CourierModel;
 import models.OrdersModel;
 import org.junit.After;
 import org.junit.Test;
@@ -11,23 +10,18 @@ import static data.DataTest.*;
 import static java.net.HttpURLConnection.*;
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.CoreMatchers.notNullValue;
-import static steps.CourierSteps.*;
 import static steps.OrdersSteps.*;
 
 public class GetOrdersByTrackTest extends BaseTest {
-    CourierModel courier;
     OrdersModel order;
 
     @Test
     @DisplayName("Get Order By Track Success")
     public void testGetOrderByTrackSuccess(){
         order = new OrdersModel(FIRST_NAME, LAST_NAME, ADDRESS, METRO_STATION, PHONE, RENT_TIME, DELIVERY_TIME, COMMENT, null);
-        int track = createOrder(order)
-                .then()
-                .extract().path("track");
-        order.setTrack(String.valueOf(track));
+        createOrderAndSetTrackOrder(order);
 
-        getOrderByTrack(String.valueOf(track))
+        getOrderByTrack(order.getTrack())
                 .then()
                 .statusCode(HTTP_OK)
                 .body("order", notNullValue());
@@ -56,9 +50,6 @@ public class GetOrdersByTrackTest extends BaseTest {
     public void cleanUp(){
         if (order != null){
             cancelOrder(order);
-        }
-        if (courier != null){
-            deleteCreatedCourier(courier);
         }
     }
 }

@@ -18,7 +18,7 @@ public class CreateCourierTest extends BaseTest {
     @Test
     @DisplayName("Create Courier Success")
     public void testCreateCourierSuccess(){
-        courier = new CourierModel(LOGIN, PASSWORD, FIRST_NAME);
+        courier = new CourierModel(LOGIN1, PASSWORD, FIRST_NAME);
 
         createCourier(courier)
                 .then()
@@ -30,7 +30,7 @@ public class CreateCourierTest extends BaseTest {
     @Test
     @DisplayName("Create Two Identical Courier Failure")
     public void testCreateTwoIdenticalCourierFailure(){
-        courier = new CourierModel(LOGIN, PASSWORD, FIRST_NAME);
+        courier = new CourierModel(LOGIN1, PASSWORD, FIRST_NAME);
 
         createCourier(courier);
 
@@ -55,7 +55,7 @@ public class CreateCourierTest extends BaseTest {
     @Test
     @DisplayName("Create Courier Without Password Failure")
     public void testCreateCourierWithoutPasswordFailure(){
-        courier = new CourierModel(LOGIN, null, FIRST_NAME);
+        courier = new CourierModel(LOGIN1, null, FIRST_NAME);
 
         createCourier(courier)
                 .then()
@@ -67,7 +67,7 @@ public class CreateCourierTest extends BaseTest {
     @Test
     @DisplayName("Create Courier Without First Name Success")
     public void testCreateCourierWithoutFirstNameSuccess(){
-        courier = new CourierModel(LOGIN, PASSWORD, null);
+        courier = new CourierModel(LOGIN1, PASSWORD, null);
 
         createCourier(courier)
                 .then()

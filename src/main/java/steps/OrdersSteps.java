@@ -78,6 +78,13 @@ public class OrdersSteps {
                 .then()
                 .log().all()
                 .extract().response();
+    }
 
+    @Step("Send POST request to /api/v1/orders and set track order")
+    public static void createOrderAndSetTrackOrder(OrdersModel order){
+        int track = createOrder(order)
+                .then()
+                .extract().path("track");
+        order.setTrack(String.valueOf(track));
     }
 }

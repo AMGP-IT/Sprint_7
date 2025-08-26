@@ -14,7 +14,8 @@ public class DataTest {
     private static final SimpleDateFormat formatter = new SimpleDateFormat("yyyy.MM.dd");
 
     static Faker user = new Faker();
-    public static final String LOGIN = user.name().lastName() + System.currentTimeMillis();
+    public static final String LOGIN1 = user.name().lastName() + System.currentTimeMillis();
+    public static final String LOGIN2 = user.name().lastName() + System.currentTimeMillis();
     public static final String PASSWORD = user.regexify("[0-9]{4}");
     public static final String FIRST_NAME = user.name().firstName();
     public static final String INVALID_ID = "00" + user.regexify("[0-9]{5}") + "0";
